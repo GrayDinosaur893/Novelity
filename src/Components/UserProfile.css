@@ -1,0 +1,200 @@
+/* UserProfile.css — Matching the Jungle & Warm Environment Theme */
+
+.profile-container {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    font-family: 'Lato', sans-serif;
+    color: #e8f5e9;
+    animation: fadeIn 0.4s ease;
+}
+
+.profile-title {
+    font-family: 'Merriweather', serif;
+    font-size: 2.2rem;
+    color: #aed581;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.profile-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+/* Glass-morphism Cards */
+.profile-card {
+    background: rgba(13, 31, 14, 0.65);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(139, 195, 74, 0.25);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(139, 195, 74, 0.1);
+}
+
+.profile-card h2 {
+    font-family: 'Merriweather', serif;
+    color: #dcedc8;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    border-bottom: 2px solid rgba(139, 195, 74, 0.3);
+    padding-bottom: 0.5rem;
+}
+
+/* Info Display */
+.info-group {
+    margin-bottom: 1.2rem;
+}
+
+.info-group label {
+    display: block;
+    color: #aed581;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.info-value {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1.05rem;
+    border: 1px solid rgba(139, 195, 74, 0.15);
+}
+
+.profile-divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(139,195,74,0.3), transparent);
+    margin: 2rem 0;
+}
+
+/* Change Password Form */
+.password-form .input-group {
+    margin-bottom: 1.2rem;
+}
+
+.password-form label {
+    display: block;
+    color: #c8e6a0;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+}
+
+.password-form input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(139, 195, 74, 0.4);
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.password-form input:focus {
+    outline: none;
+    border-color: #8bc34a;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.2);
+}
+
+.save-btn {
+    width: 100%;
+    padding: 0.85rem;
+    margin-top: 0.5rem;
+    background: linear-gradient(135deg, #689f38 0%, #33691e 100%);
+    border: 1px solid #7cb342;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 15px rgba(51, 105, 30, 0.4);
+}
+
+.save-btn:hover {
+    background: linear-gradient(135deg, #7cb342 0%, #558b2f 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(51, 105, 30, 0.6);
+}
+
+/* Feedback Messages */
+.message-box {
+    margin-top: 1.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.message-box.success {
+    background: rgba(139, 195, 74, 0.15);
+    color: #aed581;
+    border: 1px solid rgba(139, 195, 74, 0.4);
+}
+
+.message-box.error {
+    background: rgba(239, 83, 80, 0.15);
+    color: #ff8a80;
+    border: 1px solid rgba(239, 83, 80, 0.4);
+}
+
+/* Favourites Section */
+.favourites-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.favourites-desc {
+    color: #c8e6a0;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+.empty-favourites {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px dashed rgba(139, 195, 74, 0.3);
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+
+.empty-favourites h3 {
+    color: #dcedc8;
+    margin: 0 0 0.5rem 0;
+}
+
+.empty-favourites p {
+    color: #9ccc65;
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-content {
+        grid-template-columns: 1fr;
+    }
+}

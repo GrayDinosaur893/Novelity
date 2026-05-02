@@ -1,0 +1,434 @@
+/* NovelList.css — Jungle & Warm Environment Theme */
+
+/* ── Page Container ── */
+.novel-list-container {
+    min-height: 100vh;
+    padding: 3rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    font-family: 'Lato', sans-serif;
+}
+
+/* ── Page Header ── */
+.novel-list-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.novel-list-header h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 2.4rem;
+    color: #dcedc8;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.novel-list-header p {
+    color: #a5d6a7;
+    font-size: 1rem;
+}
+
+/* ── Loading & Error States ── */
+.novel-loading,
+.novel-error {
+    text-align: center;
+    padding: 4rem 2rem;
+    font-size: 1.2rem;
+    color: #a5d6a7;
+    font-family: 'Lato', sans-serif;
+}
+
+.novel-error { color: #ef9a9a; }
+
+/* ── Empty State ── */
+.novel-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #a5d6a7;
+}
+
+.novel-empty span {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+/* ── Novel Grid ── */
+.novel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ── Novel Card ── */
+.novel-card {
+    background: rgba(27, 58, 31, 0.5);
+    border: 1px solid rgba(139, 195, 74, 0.2);
+    border-radius: 16px;
+    padding: 1.8rem 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    backdrop-filter: blur(10px);
+}
+
+.novel-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139, 195, 74, 0.5);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(104, 159, 56, 0.15);
+}
+
+.novel-card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+}
+
+.novel-card-title {
+    font-family: 'Merriweather', serif;
+    font-size: 1.2rem;
+    color: #dcedc8;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.novel-card-author {
+    color: #aed581;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.novel-card-desc {
+    color: #a5d6a7;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin: 0;
+    /* Clamp to 3 lines */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.novel-card-date {
+    font-size: 0.78rem;
+    color: rgba(165, 214, 167, 0.5);
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+.novel-card-cta {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #8bc34a;
+    letter-spacing: 0.04em;
+    transition: color 0.2s ease;
+}
+
+.novel-card:hover .novel-card-cta {
+    color: #dcedc8;
+}
+
+/* ── Novel Detail Page ── */
+.back-btn {
+    background: rgba(139, 195, 74, 0.12);
+    border: 1px solid rgba(139, 195, 74, 0.3);
+    color: #aed581;
+    padding: 0.5rem 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    margin-bottom: 2rem;
+    display: inline-block;
+}
+
+.back-btn:hover {
+    background: rgba(139, 195, 74, 0.22);
+    color: #dcedc8;
+    transform: translateX(-3px);
+}
+
+.novel-detail-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(139, 195, 74, 0.15);
+}
+
+.novel-detail-header h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 2rem;
+    color: #dcedc8;
+    margin-bottom: 0.5rem;
+}
+
+.detail-author {
+    color: #aed581;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+}
+
+.detail-desc {
+    color: #a5d6a7;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 700px;
+}
+
+/* ── Chapter List ── */
+.chapter-list-header {
+    margin-bottom: 1.2rem;
+}
+
+.chapter-list-header h2 {
+    font-family: 'Merriweather', serif;
+    color: #c5e1a5;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.chapter-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(27, 58, 31, 0.45);
+    border: 1px solid rgba(139, 195, 74, 0.18);
+    border-radius: 12px;
+    padding: 1rem 1.4rem;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    backdrop-filter: blur(8px);
+    gap: 1rem;
+}
+
+.chapter-card:hover {
+    border-color: rgba(139, 195, 74, 0.4);
+    background: rgba(27, 58, 31, 0.65);
+}
+
+.chapter-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.chapter-num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #8bc34a;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.chapter-title {
+    font-size: 1rem;
+    color: #dcedc8;
+    font-weight: 600;
+}
+
+.chapter-file {
+    font-size: 0.78rem;
+    color: rgba(165, 214, 167, 0.55);
+}
+
+/* ── Read PDF Button ── */
+.read-btn {
+    flex-shrink: 0;
+    padding: 0.55rem 1.1rem;
+    background: linear-gradient(135deg, #558b2f 0%, #33691e 100%);
+    color: #f1f8e9;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 0.03em;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 3px 10px rgba(51, 105, 30, 0.4);
+    white-space: nowrap;
+}
+
+.read-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(51, 105, 30, 0.55);
+}
+
+/* ── Unified Novel Detail Card ── */
+.novel-detail-card {
+    background: rgba(27, 58, 31, 0.6);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(139, 195, 74, 0.25);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(174, 213, 129, 0.1);
+}
+
+.novel-detail-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.novel-detail-header h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 2.5rem;
+    color: #dcedc8;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.novel-content-section {
+    margin-bottom: 2rem;
+}
+
+.novel-content-section h3 {
+    color: #c5e1a5;
+    font-family: 'Merriweather', serif;
+    font-size: 1.3rem;
+    border-bottom: 1px solid rgba(139, 195, 74, 0.2);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.novel-content-text {
+    color: #a5d6a7;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.novel-content-text p {
+    margin-bottom: 1rem;
+}
+
+.novel-divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(139, 195, 74, 0.3), transparent);
+    margin: 2rem 0;
+}
+
+.chapter-actions {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.dl-btn {
+    background: linear-gradient(135deg, #1b3a1f 0%, #2d5a27 100%);
+    border: 1px solid rgba(139, 195, 74, 0.3);
+}
+
+/* ── Professional Fullscreen PDF Reader (Manga Style) ── */
+.pdf-viewer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(13, 31, 14, 0.95);
+    z-index: 9999; /* Higher than Navbar to cover everything */
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    animation: fadeIn 0.3s ease;
+}
+
+.pdf-viewer-container {
+    width: 100%;
+    max-width: 850px;
+    height: 100vh; /* Stretch to absolute full height */
+    margin: 0 auto; /* Center horizontally */
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+}
+
+.pdf-viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: #0a170b;
+    border-bottom: 2px solid #8bc34a;
+}
+
+.pdf-viewer-header h3 {
+    margin: 0;
+    color: #dcedc8;
+    font-family: 'Merriweather', serif;
+    font-size: 1.2rem;
+}
+
+.close-pdf-btn {
+    background: rgba(239, 83, 80, 0.15);
+    border: 1px solid rgba(239, 83, 80, 0.5);
+    color: #ffcdd2;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.close-pdf-btn:hover {
+    background: #ef5350;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(239, 83, 80, 0.5);
+}
+
+.pdf-content-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #2a2a2a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.pdf-page {
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ── Custom Wood-Themed Scrollbar ── */
+/* FIX: Adds a beautiful brownish wood-like scrollbar to the app */
+::-webkit-scrollbar {
+    width: 14px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2c1810; /* Dark wood base */
+    border-left: 1px solid rgba(139, 195, 74, 0.15);
+}
+
+::-webkit-scrollbar-thumb {
+    /* Wooden gradient texture */
+    background: linear-gradient(180deg, #5c3a21 0%, #8b5a2b 50%, #5c3a21 100%); 
+    border-radius: 7px;
+    border: 3px solid #2c1810; /* Creates padding effect inside track */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #6d4527 0%, #a06832 50%, #6d4527 100%);
+}
+ 
+ 

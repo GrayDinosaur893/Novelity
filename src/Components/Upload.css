@@ -1,0 +1,233 @@
+/* Upload.css — Jungle & Warm Environment Theme */
+
+.upload-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 3rem 1rem;
+    background:
+        radial-gradient(ellipse at top left, rgba(46, 125, 50, 0.35) 0%, transparent 55%),
+        radial-gradient(ellipse at bottom right, rgba(230, 126, 34, 0.2) 0%, transparent 55%),
+        linear-gradient(160deg, #0d1f0e 0%, #1b3a1f 40%, #2c1810 100%);
+    background-attachment: fixed;
+}
+
+.upload-card {
+    background: rgba(27, 58, 31, 0.55);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(139, 195, 74, 0.2);
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 720px;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(174, 213, 129, 0.1);
+    margin-top: 1rem;
+}
+
+.upload-header {
+    margin-bottom: 2rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(139, 195, 74, 0.15);
+    padding-bottom: 1.5rem;
+}
+
+.upload-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Merriweather', serif;
+    color: #dcedc8;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.upload-header p {
+    color: #a5d6a7;
+    font-size: 0.95rem;
+    font-family: 'Lato', sans-serif;
+}
+
+.upload-header code {
+    background: rgba(104, 159, 56, 0.2);
+    color: #aed581;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(104, 159, 56, 0.3);
+}
+
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    font-family: 'Lato', sans-serif;
+}
+
+.upload-form .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.upload-form label {
+    color: #c5e1a5;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.upload-form input:not(.pdf-input),
+.upload-form textarea {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(139, 195, 74, 0.25);
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    color: #f1f8e9;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    resize: vertical;
+    font-family: 'Lato', sans-serif;
+}
+
+.upload-form input:not(.pdf-input)::placeholder,
+.upload-form textarea::placeholder {
+    color: rgba(197, 225, 165, 0.3);
+}
+
+.upload-form input:focus,
+.upload-form textarea:focus,
+.upload-select:focus {
+    border-color: #8bc34a;
+    background: rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.18), 0 0 15px rgba(104, 159, 56, 0.1);
+}
+
+.upload-select {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(139, 195, 74, 0.25);
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    color: #f1f8e9;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    appearance: none;
+}
+
+.upload-select option {
+    background: #1b3a1f;
+    color: #f1f8e9;
+}
+
+.upload-button {
+    margin-top: 0.5rem;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, #558b2f 0%, #33691e 100%);
+    color: #f1f8e9;
+    border: 1px solid rgba(174, 213, 129, 0.3);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 5px 20px rgba(51, 105, 30, 0.5);
+}
+
+.upload-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(51, 105, 30, 0.6);
+    background: linear-gradient(135deg, #689f38 0%, #558b2f 100%);
+}
+
+.upload-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.upload-message {
+    text-align: center;
+    font-size: 0.95rem;
+    font-family: 'Lato', sans-serif;
+    color: #c5e1a5;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1.2rem;
+    background: rgba(56, 142, 60, 0.15);
+    border-radius: 8px;
+    border: 1px solid rgba(104, 159, 56, 0.3);
+}
+
+/* --- PDF Drop Zone --- */
+.pdf-drop-zone {
+    position: relative;
+    border: 2px dashed rgba(139, 195, 74, 0.4);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+    overflow: hidden;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdf-drop-zone:hover {
+    border-color: #8bc34a;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.12), 0 0 20px rgba(104, 159, 56, 0.1);
+}
+
+/* The actual <input type="file"> is invisible — it covers the whole zone */
+.pdf-input {
+    position: absolute !important;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    z-index: 2;
+}
+
+/* The visible label that sits underneath the invisible input */
+.pdf-drop-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #a5d6a7;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    pointer-events: none; /* Clicks pass through to the input above */
+    z-index: 1;
+    transition: color 0.25s ease;
+}
+
+.pdf-drop-zone:hover .pdf-drop-label {
+    color: #dcedc8;
+}
+
+.pdf-icon {
+    font-size: 1.5rem;
+}
+
+/* Small hint showing file size below the drop zone */
+.pdf-size-hint {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    color: rgba(197, 225, 165, 0.55);
+    margin: 0;
+    padding-left: 0.25rem;
+}
