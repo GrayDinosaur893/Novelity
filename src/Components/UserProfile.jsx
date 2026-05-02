@@ -49,7 +49,7 @@ export default function UserProfile() {
 
         try {
             // Send the request to our new backend route
-            const response = await fetch('http://localhost:3000/api/users/change-password', {
+            const response = await fetch('/api/users/change-password', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ 

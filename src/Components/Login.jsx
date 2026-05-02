@@ -18,7 +18,7 @@ export default function Login({ setIsLoggedIn }) {
         
         // 5. Decide which backend URL to talk to based on our 'isLogin' state
         // If we are logging in, use '/login'. If registering, use '/register'.
-        const endpoint = isLogin ? 'http://localhost:3000/login' : 'http://localhost:3000/register';
+        const endpoint = isLogin ? '/login' : '/register';
         
         try {
             const bodyData = isLogin ? { email, password } : { username, email, password };

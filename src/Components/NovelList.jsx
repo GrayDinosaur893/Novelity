@@ -15,7 +15,7 @@ export default function NovelList() {
 
     // useEffect runs once when the page loads — it fetches all novels
     useEffect(() => {
-        fetch('http://localhost:3000/api/novels')
+        fetch('/api/novels')
             .then(res => res.json())
             .then(data => {
                 setNovels(data);

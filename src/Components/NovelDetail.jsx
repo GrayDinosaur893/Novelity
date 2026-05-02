@@ -30,7 +30,7 @@ export default function NovelDetail() {
 
     // Fetch the novel + its chapters when the page loads
     useEffect(() => {
-        fetch(`http://localhost:3000/api/novels/${novelId}/chapters`)
+        fetch(`/api/novels/${novelId}/chapters`)
             .then(res => {
                 if (!res.ok) throw new Error('Novel not found');
                 return res.json();
@@ -149,7 +149,7 @@ export default function NovelDetail() {
                             {/* FIX: react-pdf implementation for infinite scroll & custom scrollbars */}
                             <div className="pdf-content-wrapper">
                                 <Document 
-                                    file={`http://localhost:3000/api/chapters/${activeChapterId}/pdf`}
+                                    file={`/api/chapters/${activeChapterId}/pdf`}
                                     onLoadSuccess={onDocumentLoadSuccess}
                                     loading={<div className="novel-loading">Loading PDF...</div>}
                                     error={<div className="novel-error">Failed to load PDF.</div>}

@@ -31,7 +31,7 @@ export default function UploadNovel() {
             // Question: Why are we sending 'adminEmail' here?
             // Answer: Our backend's requireAdmin middleware checks this value!
             //         If it's not admin@novelreader.com, the server will reject it.
-            const response = await fetch('http://localhost:3000/api/novels', {
+            const response = await fetch('/api/novels', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

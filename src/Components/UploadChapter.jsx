@@ -33,7 +33,7 @@ export default function UploadChapter() {
     // Fetch novels if there is no novelId in the URL
     useEffect(() => {
         if (!urlNovelId) {
-            fetch('http://localhost:3000/api/novels')
+            fetch('/api/novels')
                 .then(res => res.json())
                 .then(data => {
                     setNovels(data);
@@ -88,7 +88,7 @@ export default function UploadChapter() {
             formData.append('pdf', pdfFile);
 
             // FIX: We use `selectedNovelId` which handles both the URL id and the dropdown selection!
-            const url = `http://localhost:3000/api/novels/${selectedNovelId}/chapters`;
+            const url = `/api/novels/${selectedNovelId}/chapters`;
 
             const response = await fetch(url, {
                 method: 'POST',

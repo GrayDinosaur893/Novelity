@@ -15,7 +15,7 @@ export default function LoginLogs() {
             // Need admin email to authorize request
             const adminEmail = sessionStorage.getItem('userEmail');
             
-            const response = await fetch('http://localhost:3000/api/logs', {
+            const response = await fetch('/api/logs', {
                 method: 'POST', // Use POST or GET with headers/body
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminEmail })

@@ -1,16 +1,30 @@
-# React + Vite
+# Novel Reader App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web application for reading and managing novels and PDF chapters. 
 
-Currently, two official plugins are available:
+## Tech Stack
+- **Frontend**: React, Vite, React Router, react-pdf
+- **Backend**: Node.js, Express
+- **Database**: MongoDB (Mongoose)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Read novels with a custom PDF reader interface that supports infinite vertical scrolling.
+- Dedicated user authentication (Register / Login) using a MongoDB database.
+- Admin portal to manage novel and chapter uploads securely.
+- Binary storage of PDF chapters natively inside MongoDB.
+- Login auditing logs for administrators.
 
-## React Compiler
+## Local Development
+1. Clone the repository.
+2. Ensure you have Node.js installed.
+3. Install frontend dependencies: `npm install`
+4. Install backend dependencies: `cd backend && npm install`
+5. Create a `.env` file in the `backend/` directory with `MONGO_URI=your_connection_string`.
+6. Start the frontend: `npm run dev` in the root directory.
+7. Start the backend: `npm start` in the `backend/` directory.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Deployment Setup
+This project is configured to deploy directly to Vercel. 
+- The React frontend is automatically built and served via Vite.
+- The Node.js Express backend is served as Serverless Functions via the included `vercel.json` configuration.
+- Set up the `MONGO_URI` in your Vercel Project Environment Variables.
